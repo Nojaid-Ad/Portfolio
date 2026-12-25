@@ -9,12 +9,14 @@
   const DATA = window.PORTFOLIO_DATA;
   const IS_HTTP = /^https?:$/i.test(window.location.protocol);
 
-  /* Resolve asset files relative to current HTML depth (safe everywhere) */
+  /* Resolve asset files using root-relative URLs on HTTP/HTTPS (safe on nested routes) */
   function assetUrl(rel) {
     if (!rel) return '';
     if (/^(https?:|mailto:)/i.test(rel)) return rel;
     if (rel.startsWith('#')) return homeSectionUrl(rel.slice(1));
-    return ROOT + rel.replace(/^\/+/, '');
+    const clean = rel.replace(/^\/+/, '');
+    if (IS_HTTP) return '/' + clean;
+    return ROOT + clean;
   }
 
   /* Resolve internal page links using root-relative URLs on HTTP/HTTPS */
