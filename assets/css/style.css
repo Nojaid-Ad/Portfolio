@@ -418,12 +418,10 @@ html[dir='rtl'] .section-title {
     transition: none !important;
   }
 
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+  /* Stop continuous decorative motion while preserving subtle hover/UI feedback */
+  .hero-scroll-arrow,
+  .hero-name {
+    animation: none !important;
   }
 }
 
@@ -2438,9 +2436,9 @@ html[dir='ltr'] .contact-form input[type='tel']::placeholder {
 }
 
 /* ═══════════════════════════════════════════════════════════════
-   POINTER-ONLY HOVER MICRO-INTERACTIONS (No Stuck Touch Hovers)
+   HOVER MICRO-INTERACTIONS (Enabled for hover-capable devices)
    ═══════════════════════════════════════════════════════════════ */
-@media (hover: hover) and (pointer: fine) {
+@media (hover: hover) {
   .btn-primary:hover {
     background-color: var(--primary-hover);
     border-color: var(--primary-hover);
@@ -2570,6 +2568,14 @@ html[dir='ltr'] .contact-form input[type='tel']::placeholder {
   .footer-col a:hover {
     color: #38bdf8;
   }
+}
+
+/* Tactile tap/active feedback for touch and pointer devices */
+.hero-social-icons a:active,
+.project-card:active,
+.research-card:active,
+.contact-channel:active {
+  border-color: var(--accent);
 }
 
 /* ═══════════════════════════════════════════════════════════════
