@@ -42,9 +42,9 @@
   function getLang() {
     try {
       const saved = localStorage.getItem('lang');
-      return saved === 'ar' || saved === 'en' ? saved : 'en';
+      return saved === 'ar' || saved === 'en' ? saved : 'ar';
     } catch {
-      return 'en';
+      return 'ar';
     }
   }
 
@@ -53,7 +53,7 @@
       const saved = localStorage.getItem('theme');
       if (saved === 'dark' || saved === 'light') return saved;
     } catch {}
-    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    return 'light';
   }
 
   function applyTheme(theme) {
@@ -211,43 +211,51 @@
         <a href="#mainContent" class="skip-link">${esc(t.skipToContent)}</a>
         <div class="header-inner">
           <div class="header-left">
-            <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="${esc(t.a11y.toggleMenu)}" aria-expanded="false" aria-controls="mainNav">
-              <span class="bar"></span>
-              <span class="bar"></span>
-              <span class="bar"></span>
+            <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="${esc(t.a11y.toggleMenu)}" aria-expanded="false" aria-controls="mobileDrawer">
+              <svg class="icon-menu" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                <line x1="3" y1="6" x2="21" y2="6" />
+                <line x1="3" y1="12" x2="21" y2="12" />
+                <line x1="3" y1="18" x2="21" y2="18" />
+              </svg>
+              <svg class="icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                <line x1="18" y1="6" x2="6" y2="18" />
+                <line x1="6" y1="6" x2="18" y2="18" />
+              </svg>
             </button>
             <a href="${homeHref}" class="logo" aria-label="N0JAID Home">N<span class="logo-accent">0</span>JAID</a>
           </div>
 
           <nav class="main-nav" id="mainNav" aria-label="${lang === 'ar' ? 'التنقل الرئيسي' : 'Primary navigation'}">
-            <a href="${homeHref}" class="${isHome ? 'active' : ''}">${esc(t.nav.home)}</a>
-            <a href="${sec('about')}">${esc(t.nav.about)}</a>
-            <a href="${sec('skills')}">${esc(t.nav.skills)}</a>
-            <a href="${sec('projects')}" class="${pageType === 'project' ? 'active' : ''}">${esc(t.nav.projects)}</a>
+            <div class="drawer-links">
+              <a href="${homeHref}" class="${isHome ? 'active' : ''}">${esc(t.nav.home)}</a>
+              <a href="${sec('about')}">${esc(t.nav.about)}</a>
+              <a href="${sec('skills')}">${esc(t.nav.skills)}</a>
+              <a href="${sec('projects')}" class="${pageType === 'project' ? 'active' : ''}">${esc(t.nav.projects)}</a>
 
-            <div class="nav-dropdown" id="knowledgeDropdown">
-              <button type="button" class="nav-dropdown-trigger ${isKnowledge ? 'active' : ''}" id="knowledgeTrigger" aria-expanded="false" aria-haspopup="true">
-                <span>${esc(t.nav.knowledge)}</span>
-                <i class="fa-solid fa-chevron-down chevron" aria-hidden="true"></i>
-              </button>
-              <div class="nav-dropdown-menu" role="menu">
-                <a href="${sec('research')}" class="${pageType === 'research' ? 'active' : ''}" role="menuitem">
-                  <i class="fa-solid fa-file-lines" aria-hidden="true"></i>
-                  <span><strong>${esc(t.nav.research)}</strong><small>${esc(t.nav.researchSub)}</small></span>
-                </a>
-                <a href="${pageUrl('graduation/libyan-smart-meter/')}" class="${pageType === 'graduation' ? 'active' : ''}" role="menuitem">
-                  <i class="fa-solid fa-graduation-cap" aria-hidden="true"></i>
-                  <span><strong>${esc(t.nav.graduation)}</strong><small>${esc(t.nav.graduationSub)}</small></span>
-                </a>
-                <a href="${pageUrl('books/the-road-to-the-beginning-flutter/')}" class="${pageType === 'book' ? 'active' : ''}" role="menuitem">
-                  <i class="fa-solid fa-book-open" aria-hidden="true"></i>
-                  <span><strong>${esc(t.nav.books)}</strong><small>${esc(t.nav.booksSub)}</small></span>
-                </a>
+              <div class="nav-dropdown" id="knowledgeDropdown">
+                <button type="button" class="nav-dropdown-trigger ${isKnowledge ? 'active' : ''}" id="knowledgeTrigger" aria-expanded="false" aria-haspopup="true">
+                  <span>${esc(t.nav.knowledge)}</span>
+                  <i class="fa-solid fa-chevron-down chevron" aria-hidden="true"></i>
+                </button>
+                <div class="nav-dropdown-menu" role="menu">
+                  <a href="${sec('research')}" class="${pageType === 'research' ? 'active' : ''}" role="menuitem">
+                    <i class="fa-solid fa-file-lines" aria-hidden="true"></i>
+                    <span><strong>${esc(t.nav.research)}</strong><small>${esc(t.nav.researchSub)}</small></span>
+                  </a>
+                  <a href="${pageUrl('graduation/libyan-smart-meter/')}" class="${pageType === 'graduation' ? 'active' : ''}" role="menuitem">
+                    <i class="fa-solid fa-graduation-cap" aria-hidden="true"></i>
+                    <span><strong>${esc(t.nav.graduation)}</strong><small>${esc(t.nav.graduationSub)}</small></span>
+                  </a>
+                  <a href="${pageUrl('books/the-road-to-the-beginning-flutter/')}" class="${pageType === 'book' ? 'active' : ''}" role="menuitem">
+                    <i class="fa-solid fa-book-open" aria-hidden="true"></i>
+                    <span><strong>${esc(t.nav.books)}</strong><small>${esc(t.nav.booksSub)}</small></span>
+                  </a>
+                </div>
               </div>
-            </div>
 
-            <a href="${sec('education')}">${esc(t.nav.education)}</a>
-            <a href="${sec('contact')}">${esc(t.nav.contact)}</a>
+              <a href="${sec('education')}">${esc(t.nav.education)}</a>
+              <a href="${sec('contact')}">${esc(t.nav.contact)}</a>
+            </div>
           </nav>
 
           <div class="header-actions">
@@ -274,6 +282,7 @@
           </div>
         </div>
       `;
+      renderMobileDrawer({ lang, t, pageType, isHome, homeHref, sec, isKnowledge });
       bindHeaderEvents(isHome);
     }
 
@@ -287,7 +296,7 @@
             <a href="${homeHref}" class="footer-logo">N<span class="footer-logo-accent">0</span>JAID</a>
             <p>${esc(t.footer.description)}</p>
           </div>
-          <div class="footer-col">
+          <div class="footer-col footer-col-nav">
             <h4>${esc(t.footer.navTitle)}</h4>
             <ul>
               <li><a href="${homeHref}">${esc(t.nav.home)}</a></li>
@@ -297,7 +306,7 @@
               <li><a href="${sec('education')}">${esc(t.nav.education)}</a></li>
             </ul>
           </div>
-          <div class="footer-col">
+          <div class="footer-col footer-col-knowledge">
             <h4>${esc(t.footer.knowledgeTitle)}</h4>
             <ul>
               <li><a href="${sec('research')}">${esc(t.nav.research)}</a></li>
@@ -306,7 +315,7 @@
               <li><a href="${assetUrl(DATA.site.cvPdf)}" target="_blank" rel="noopener">${esc(t.hero.cvBtn)}</a></li>
             </ul>
           </div>
-          <div class="footer-col">
+          <div class="footer-col footer-col-contact">
             <h4>${esc(t.footer.contactTitle)}</h4>
             <ul>
               <li><a href="mailto:${DATA.site.email}"><i class="fa-solid fa-envelope" aria-hidden="true"></i><span>${esc(t.social.email)}</span></a></li>
@@ -347,30 +356,209 @@
     if (h) h.classList.remove('is-hidden');
   }
 
+  function ensureDrawerBackdrop() {
+    let bd = document.getElementById('drawerBackdrop');
+    if (!bd) {
+      bd = document.createElement('div');
+      bd.id = 'drawerBackdrop';
+      bd.className = 'drawer-backdrop';
+      bd.setAttribute('aria-hidden', 'true');
+      bd.addEventListener('click', (e) => {
+        if (e.target === bd) setDrawerOpen(false, true);
+      });
+      document.body.appendChild(bd);
+    }
+    return bd;
+  }
+
+  function renderMobileDrawer({ lang, t, pageType, isHome, homeHref, sec, isKnowledge }) {
+    const bd = ensureDrawerBackdrop();
+    let drawer = document.getElementById('mobileDrawer');
+    const wasOpen = !!(drawer && drawer.classList.contains('open'));
+    if (!drawer) {
+      drawer = document.createElement('aside');
+      drawer.id = 'mobileDrawer';
+      drawer.className = 'mobile-drawer';
+      drawer.setAttribute('role', 'dialog');
+      drawer.setAttribute('aria-modal', 'true');
+      drawer.setAttribute('aria-hidden', 'true');
+      drawer.inert = true;
+      // Stop any inside interaction from bubbling to backdrop/document handlers
+      drawer.addEventListener('click', (e) => e.stopPropagation());
+      bd.insertAdjacentElement('afterend', drawer);
+    }
+    drawer.setAttribute('aria-label', lang === 'ar' ? 'قائمة التنقل' : 'Navigation menu');
+
+    drawer.innerHTML = `
+      <div class="drawer-header">
+        <a href="${homeHref}" class="logo" aria-label="N0JAID Home">N<span class="logo-accent">0</span>JAID</a>
+        <button type="button" class="drawer-close-btn" id="drawerCloseBtn" aria-label="${esc(t.a11y.closeMenu)}">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+
+      <nav class="drawer-nav" aria-label="${lang === 'ar' ? 'التنقل الرئيسي للجوال' : 'Mobile navigation'}">
+        <a href="${homeHref}" class="drawer-item ${isHome ? 'active' : ''}" data-drawer-link>
+          <i class="fa-solid fa-house" aria-hidden="true"></i>
+          <span>${esc(t.nav.home)}</span>
+        </a>
+        <a href="${sec('about')}" class="drawer-item" data-drawer-link>
+          <i class="fa-solid fa-user" aria-hidden="true"></i>
+          <span>${esc(t.nav.about)}</span>
+        </a>
+        <a href="${sec('skills')}" class="drawer-item" data-drawer-link>
+          <i class="fa-solid fa-sitemap" aria-hidden="true"></i>
+          <span>${esc(t.nav.skills)}</span>
+        </a>
+        <a href="${sec('projects')}" class="drawer-item ${pageType === 'project' ? 'active' : ''}" data-drawer-link>
+          <i class="fa-solid fa-code" aria-hidden="true"></i>
+          <span>${esc(t.nav.projects)}</span>
+        </a>
+
+        <div class="drawer-accordion ${isKnowledge ? 'open' : ''}" id="drawerKnowledgeAccordion">
+          <button type="button" class="drawer-item drawer-accordion-trigger ${isKnowledge ? 'active' : ''}" id="drawerKnowledgeTrigger" aria-expanded="${isKnowledge ? 'true' : 'false'}" aria-controls="drawerKnowledgePanel">
+            <span class="drawer-item-main">
+              <i class="fa-solid fa-book-open" aria-hidden="true"></i>
+              <span>${esc(t.nav.knowledge)}</span>
+            </span>
+            <i class="fa-solid fa-chevron-down chevron" aria-hidden="true"></i>
+          </button>
+          <div class="drawer-accordion-panel" id="drawerKnowledgePanel">
+            <a href="${sec('research')}" class="drawer-subitem ${pageType === 'research' ? 'active' : ''}" data-drawer-link>
+              <i class="fa-solid fa-file-lines" aria-hidden="true"></i>
+              <span><strong>${esc(t.nav.research)}</strong><small>${esc(t.nav.researchSub)}</small></span>
+            </a>
+            <a href="${pageUrl('graduation/libyan-smart-meter/')}" class="drawer-subitem ${pageType === 'graduation' ? 'active' : ''}" data-drawer-link>
+              <i class="fa-solid fa-graduation-cap" aria-hidden="true"></i>
+              <span><strong>${esc(t.nav.graduation)}</strong><small>${esc(t.nav.graduationSub)}</small></span>
+            </a>
+            <a href="${pageUrl('books/the-road-to-the-beginning-flutter/')}" class="drawer-subitem ${pageType === 'book' ? 'active' : ''}" data-drawer-link>
+              <i class="fa-solid fa-book" aria-hidden="true"></i>
+              <span><strong>${esc(t.nav.books)}</strong><small>${esc(t.nav.booksSub)}</small></span>
+            </a>
+          </div>
+        </div>
+
+        <a href="${sec('education')}" class="drawer-item" data-drawer-link>
+          <i class="fa-solid fa-graduation-cap" aria-hidden="true"></i>
+          <span>${esc(t.nav.education)}</span>
+        </a>
+        <a href="${sec('contact')}" class="drawer-item" data-drawer-link>
+          <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+          <span>${esc(t.nav.contact)}</span>
+        </a>
+      </nav>
+    `;
+
+    const closeBtn = drawer.querySelector('#drawerCloseBtn');
+    if (closeBtn) {
+      closeBtn.addEventListener('click', () => setDrawerOpen(false, true));
+    }
+
+    const acc = drawer.querySelector('#drawerKnowledgeAccordion');
+    const accTrig = drawer.querySelector('#drawerKnowledgeTrigger');
+    if (acc && accTrig) {
+      accTrig.addEventListener('click', () => {
+        const open = acc.classList.toggle('open');
+        accTrig.setAttribute('aria-expanded', String(open));
+      });
+    }
+
+    // Bulletproof drawer link handling: always navigate/scroll to target before/with close
+    drawer.querySelectorAll('a[data-drawer-link], .drawer-header a.logo').forEach((link) => {
+      link.addEventListener('click', (e) => {
+        const rawHref = link.getAttribute('href') || '';
+        const hashIdx = rawHref.indexOf('#');
+        const isSamePageHash =
+          rawHref.startsWith('#') ||
+          (isHome && hashIdx !== -1 && (rawHref.slice(0, hashIdx) === '' || rawHref.slice(0, hashIdx) === '/'));
+
+        if (isSamePageHash) {
+          const targetId = rawHref.slice(hashIdx + 1);
+          const target = targetId ? document.getElementById(targetId) : null;
+          if (target) {
+            e.preventDefault();
+            // Unlock body scroll & close drawer FIRST so scrollIntoView always executes
+            setDrawerOpen(false, false);
+            suppressHeaderHide(1200);
+            try {
+              if (window.location.hash !== `#${targetId}`) {
+                history.pushState(null, '', `#${targetId}`);
+              }
+            } catch {}
+            requestAnimationFrame(() => {
+              const headerH = document.getElementById('siteHeader')?.offsetHeight || 64;
+              const top = Math.max(0, target.getBoundingClientRect().top + window.scrollY - headerH);
+              window.scrollTo({ top, behavior: 'smooth' });
+              if (isHome) updateScrollSpy();
+            });
+            return;
+          }
+        }
+        // Cross-page link: simply close drawer and let browser follow href normally
+        setDrawerOpen(false, false);
+        suppressHeaderHide(1200);
+      });
+    });
+
+    if (wasOpen) {
+      drawer.inert = false;
+      drawer.classList.add('open');
+      drawer.setAttribute('aria-hidden', 'false');
+      bd.classList.add('visible');
+      bd.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('drawer-open');
+    }
+  }
+
+  function setDrawerOpen(open, restoreFocus = false) {
+    const drawer = document.getElementById('mobileDrawer');
+    const mobileBtn = document.getElementById('mobileMenuBtn');
+    const bd = ensureDrawerBackdrop();
+    if (!drawer || !mobileBtn) return;
+
+    // Move or clear focus BEFORE hiding the drawer (prevents WAI-ARIA aria-hidden warning)
+    if (!open && drawer.contains(document.activeElement)) {
+      if (restoreFocus) {
+        mobileBtn.focus({ preventScroll: true });
+      } else {
+        document.activeElement.blur();
+      }
+    }
+
+    drawer.inert = !open;
+    drawer.classList.toggle('open', open);
+    drawer.setAttribute('aria-hidden', String(!open));
+    mobileBtn.classList.toggle('open', open);
+    mobileBtn.setAttribute('aria-expanded', String(open));
+    bd.classList.toggle('visible', open);
+    bd.setAttribute('aria-hidden', String(!open));
+    document.body.classList.toggle('drawer-open', open);
+
+    if (open) {
+      suppressHeaderHide(600);
+      const closeBtn = document.getElementById('drawerCloseBtn');
+      if (closeBtn) closeBtn.focus();
+    } else if (restoreFocus && document.activeElement !== mobileBtn) {
+      mobileBtn.focus({ preventScroll: true });
+    }
+  }
+
   function bindHeaderEvents(isHome) {
     const mobileBtn = document.getElementById('mobileMenuBtn');
-    const nav = document.getElementById('mainNav');
+    const drawer = document.getElementById('mobileDrawer');
     const knowWrap = document.getElementById('knowledgeDropdown');
     const knowTrig = document.getElementById('knowledgeTrigger');
     const langWrap = document.getElementById('langDropdown');
     const langBtn = document.getElementById('langSwitchBtn');
     const themeBtn = document.getElementById('themeToggleBtn');
 
-    if (mobileBtn && nav) {
+    if (mobileBtn && drawer) {
+      mobileBtn.setAttribute('aria-expanded', String(drawer.classList.contains('open')));
+      mobileBtn.classList.toggle('open', drawer.classList.contains('open'));
       mobileBtn.addEventListener('click', (e) => {
         e.stopPropagation();
-        const open = nav.classList.toggle('open');
-        mobileBtn.classList.toggle('open', open);
-        mobileBtn.setAttribute('aria-expanded', String(open));
-        suppressHeaderHide(600);
-      });
-      nav.querySelectorAll('a').forEach((link) => {
-        link.addEventListener('click', () => {
-          nav.classList.remove('open');
-          mobileBtn.classList.remove('open');
-          mobileBtn.setAttribute('aria-expanded', 'false');
-          suppressHeaderHide(1100);
-        });
+        setDrawerOpen(!drawer.classList.contains('open'));
       });
     }
 
@@ -436,14 +624,9 @@
 
       document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
-          const navEl = document.getElementById('mainNav');
-          const mBtn = document.getElementById('mobileMenuBtn');
+          const navEl = document.getElementById('mobileDrawer');
           if (navEl && navEl.classList.contains('open')) {
-            navEl.classList.remove('open');
-            if (mBtn) {
-              mBtn.classList.remove('open');
-              mBtn.setAttribute('aria-expanded', 'false');
-            }
+            setDrawerOpen(false, true);
           }
           const kw = document.getElementById('knowledgeDropdown');
           if (kw) kw.classList.remove('open');
@@ -465,7 +648,7 @@
         if (h) {
           h.classList.toggle('scrolled', y > 12);
 
-          const navOpen = !!document.querySelector('#mainNav.open');
+          const navOpen = !!document.querySelector('#mobileDrawer.open');
           const dropdownOpen = !!document.querySelector('#knowledgeDropdown.open, #langDropdown.active');
           const focusInside = h.contains(document.activeElement) && document.activeElement !== document.body;
 
@@ -504,24 +687,34 @@
   }
 
   function updateScrollSpy() {
-    const nav = document.getElementById('mainNav');
-    if (!nav) return;
     const sections = Array.from(document.querySelectorAll('main section[id]'));
     const y = window.scrollY + 120;
     let current = 'hero';
     for (const s of sections) {
       if (y >= s.offsetTop) current = s.id;
     }
-    nav.querySelectorAll(':scope > a').forEach((a) => {
-      const href = a.getAttribute('href') || '';
-      const active =
-        href === `#${current}` ||
-        (current === 'collaboration' && href === '#contact') ||
-        (current === 'hero' && href === '#hero');
-      a.classList.toggle('active', active);
-    });
+    const isMatch = (href) =>
+      href === `#${current}` ||
+      (current === 'collaboration' && href === '#contact') ||
+      (current === 'hero' && href === '#hero');
+
+    const nav = document.getElementById('mainNav');
+    if (nav) {
+      nav.querySelectorAll('.drawer-links > a').forEach((a) => {
+        a.classList.toggle('active', isMatch(a.getAttribute('href') || ''));
+      });
+    }
     const kt = document.getElementById('knowledgeTrigger');
     if (kt) kt.classList.toggle('active', current === 'research' || current === 'books');
+
+    const drawer = document.getElementById('mobileDrawer');
+    if (drawer) {
+      drawer.querySelectorAll('a.drawer-item').forEach((a) => {
+        a.classList.toggle('active', isMatch(a.getAttribute('href') || ''));
+      });
+      const dkt = document.getElementById('drawerKnowledgeTrigger');
+      if (dkt) dkt.classList.toggle('active', current === 'research' || current === 'books');
+    }
   }
 
   /* ───── Scroll Reveal ───── */
@@ -623,40 +816,65 @@
     }
   }
 
-  /* ───── Lazy PDF Viewer Component ───── */
+  /* ───── Lazy PDF Viewer Component (Consistent Lucide-style SVGs) ───── */
+  const PDF_ICONS = {
+    doc: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><line x1="10" y1="9" x2="8" y2="9"/></svg>',
+    eye: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>',
+    download: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>',
+    external: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>',
+    zoomOut: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="8" y1="11" x2="14" y2="11"/></svg>',
+    zoomIn: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>',
+    expand: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>',
+    compress: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 14 10 14 10 20"/><polyline points="20 10 14 10 14 4"/><line x1="14" y1="10" x2="21" y2="3"/><line x1="3" y1="21" x2="10" y2="14"/></svg>',
+    alert: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>',
+    retry: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>',
+  };
+
   function buildPdfViewerHtml({ pdfPath, title, pages, sizeLabel, idPrefix = 'pdf' }) {
     const lang = getLang();
     const d = DATA.ui[lang].detail;
+    const pagesLabel = DATA.ui[lang].research.pagesLabel;
     const url = assetUrl(pdfPath);
     return `
-      <div class="pdf-viewer" id="${idPrefix}Viewer" data-pdf-url="${esc(url)}">
+      <div class="pdf-viewer" id="${idPrefix}Viewer" data-pdf-url="${esc(url)}" data-pdf-title="${esc(title)}">
         <div class="pdf-toolbar">
           <div class="pdf-toolbar-info">
-            <i class="fa-regular fa-file-pdf" aria-hidden="true"></i>
-            <span>${esc(title)} · <span class="ltr-inline">${pages} ${esc(DATA.ui[lang].research.pagesLabel)} (${esc(sizeLabel)})</span></span>
+            <span class="pdf-toolbar-icon">${PDF_ICONS.doc}</span>
+            <span class="pdf-toolbar-text">
+              <strong class="pdf-toolbar-title">${esc(title)}</strong>
+              <span class="pdf-toolbar-meta ltr-inline">${pages} ${esc(pagesLabel)} · ${esc(sizeLabel)}</span>
+            </span>
           </div>
           <div class="pdf-toolbar-actions">
-            <button type="button" class="pdf-control-btn" data-pdf-action="zoom-out" title="${esc(d.pdfZoomOut)}" aria-label="${esc(d.pdfZoomOut)}"><i class="fa-solid fa-magnifying-glass-minus" aria-hidden="true"></i></button>
-            <button type="button" class="pdf-control-btn" data-pdf-action="zoom-reset" title="${esc(d.pdfZoomReset)}" aria-label="${esc(d.pdfZoomReset)}"><span class="ltr-inline" data-zoom-label>100%</span></button>
-            <button type="button" class="pdf-control-btn" data-pdf-action="zoom-in" title="${esc(d.pdfZoomIn)}" aria-label="${esc(d.pdfZoomIn)}"><i class="fa-solid fa-magnifying-glass-plus" aria-hidden="true"></i></button>
-            <button type="button" class="pdf-control-btn" data-pdf-action="fullscreen" title="${esc(d.pdfFullscreen)}" aria-label="${esc(d.pdfFullscreen)}"><i class="fa-solid fa-expand" aria-hidden="true"></i></button>
-            <a href="${esc(url)}" target="_blank" rel="noopener" class="pdf-control-btn"><i class="fa-solid fa-up-right-from-square" aria-hidden="true"></i><span>${esc(d.pdfOpenTab)}</span></a>
-            <a href="${esc(url)}" download class="pdf-control-btn"><i class="fa-solid fa-download" aria-hidden="true"></i><span>${esc(d.pdfDownload)}</span></a>
+            <div class="pdf-zoom-group" role="group" aria-label="Zoom controls">
+              <button type="button" class="pdf-control-btn icon-only" data-pdf-action="zoom-out" title="${esc(d.pdfZoomOut)}" aria-label="${esc(d.pdfZoomOut)}">${PDF_ICONS.zoomOut}</button>
+              <button type="button" class="pdf-control-btn zoom-readout" data-pdf-action="zoom-reset" title="${esc(d.pdfZoomReset)}" aria-label="${esc(d.pdfZoomReset)}"><span class="ltr-inline" data-zoom-label>100%</span></button>
+              <button type="button" class="pdf-control-btn icon-only" data-pdf-action="zoom-in" title="${esc(d.pdfZoomIn)}" aria-label="${esc(d.pdfZoomIn)}">${PDF_ICONS.zoomIn}</button>
+            </div>
+            <button type="button" class="pdf-control-btn icon-only" data-pdf-action="fullscreen" title="${esc(d.pdfFullscreen)}" aria-label="${esc(d.pdfFullscreen)}">${PDF_ICONS.expand}</button>
+            <a href="${esc(url)}" target="_blank" rel="noopener" class="pdf-control-btn" title="${esc(d.pdfOpenTab)}">${PDF_ICONS.external}<span class="pdf-btn-label">${esc(d.pdfOpenTab)}</span></a>
+            <a href="${esc(url)}" download class="pdf-control-btn" title="${esc(d.pdfDownload)}">${PDF_ICONS.download}<span class="pdf-btn-label">${esc(d.pdfDownload)}</span></a>
           </div>
         </div>
         <div class="pdf-stage" data-pdf-stage>
           <div class="pdf-placeholder" data-pdf-placeholder>
-            <i class="fa-regular fa-file-pdf" aria-hidden="true"></i>
-            <h3>${esc(d.fullPdfReader)}</h3>
-            <p>${esc(d.pdfLazyHint)}</p>
-            <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;">
-              <button type="button" class="btn btn-primary" data-pdf-action="load"><i class="fa-solid fa-eye" aria-hidden="true"></i><span>${esc(d.pdfLoadBtn)}</span></button>
-              <a href="${esc(url)}" download class="btn btn-secondary"><i class="fa-solid fa-download" aria-hidden="true"></i><span>${esc(d.pdfDownload)}</span></a>
+            <div class="pdf-doc-preview">
+              <div class="pdf-doc-icon">${PDF_ICONS.doc}</div>
+              <div class="pdf-doc-details">
+                <h3>${esc(title)}</h3>
+                <p class="pdf-doc-meta"><span class="ltr-inline">PDF · ${pages} ${esc(pagesLabel)} · ${esc(sizeLabel)}</span></p>
+                <p class="pdf-doc-hint">${esc(d.pdfLazyHint)}</p>
+                <div class="pdf-doc-actions">
+                  <button type="button" class="btn btn-primary btn-sm" data-pdf-action="load">${PDF_ICONS.eye}<span>${esc(d.pdfLoadBtn)}</span></button>
+                  <a href="${esc(url)}" download class="btn btn-outline btn-sm">${PDF_ICONS.download}<span>${esc(d.pdfDownload)}</span></a>
+                  <a href="${esc(url)}" target="_blank" rel="noopener" class="pdf-inline-link">${PDF_ICONS.external}<span>${esc(d.pdfOpenTab)}</span></a>
+                </div>
+              </div>
             </div>
           </div>
         </div>
         <div class="pdf-mobile-fallback">
-          <i class="fa-solid fa-circle-info" aria-hidden="true"></i> ${esc(d.pdfMobileHint)}
+          <span>${esc(d.pdfMobileHint)}</span>
         </div>
       </div>
     `;
@@ -667,6 +885,7 @@
       if (viewer.dataset.bound === '1') return;
       viewer.dataset.bound = '1';
       const url = viewer.dataset.pdfUrl;
+      const docTitle = viewer.dataset.pdfTitle || 'PDF';
       const stage = viewer.querySelector('[data-pdf-stage]');
       const zoomLabel = viewer.querySelector('[data-zoom-label]');
       let zoom = 1;
@@ -685,22 +904,31 @@
         if (loaded) return;
         const lang = getLang();
         const d = DATA.ui[lang].detail;
-        stage.innerHTML = `<div class="pdf-placeholder"><span class="spinner" aria-hidden="true"></span><p>${esc(d.pdfLoading)}</p></div>`;
+        stage.innerHTML = `<div class="pdf-placeholder is-loading"><span class="spinner" aria-hidden="true"></span><p class="pdf-doc-hint">${esc(d.pdfLoading)}</p></div>`;
         try {
           if (location.protocol.startsWith('http')) {
             const res = await fetch(url, { method: 'HEAD' });
             if (!res.ok) throw new Error(`HTTP ${res.status}`);
           }
           loaded = true;
-          stage.innerHTML = `<iframe class="pdf-frame" src="${esc(url)}#view=FitH" title="${esc(d.fullPdfReader)}" loading="lazy"></iframe>`;
+          viewer.classList.add('is-loaded');
+          stage.innerHTML = `<iframe class="pdf-frame" src="${esc(url)}#view=FitH" title="${esc(docTitle)}" loading="lazy"></iframe>`;
           updateZoom();
         } catch {
           stage.innerHTML = `
-            <div class="pdf-placeholder">
-              <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
-              <h3>${esc(d.pdfUnavailableTitle)}</h3>
-              <p>${esc(d.pdfUnavailableDesc)}</p>
-              <a href="${esc(url)}" target="_blank" rel="noopener" class="btn btn-secondary"><i class="fa-solid fa-up-right-from-square" aria-hidden="true"></i><span>${esc(d.pdfOpenTab)}</span></a>
+            <div class="pdf-placeholder is-error">
+              <div class="pdf-doc-preview">
+                <div class="pdf-doc-icon is-warn">${PDF_ICONS.alert}</div>
+                <div class="pdf-doc-details">
+                  <h3>${esc(d.pdfUnavailableTitle)}</h3>
+                  <p class="pdf-doc-hint">${esc(d.pdfUnavailableDesc)}</p>
+                  <div class="pdf-doc-actions">
+                    <button type="button" class="btn btn-primary btn-sm" data-pdf-action="load">${PDF_ICONS.retry}<span>${esc(d.pdfRetryBtn)}</span></button>
+                    <a href="${esc(url)}" download class="btn btn-outline btn-sm">${PDF_ICONS.download}<span>${esc(d.pdfDownload)}</span></a>
+                    <a href="${esc(url)}" target="_blank" rel="noopener" class="pdf-inline-link">${PDF_ICONS.external}<span>${esc(d.pdfOpenTab)}</span></a>
+                  </div>
+                </div>
+              </div>
             </div>`;
         }
       };
@@ -723,8 +951,7 @@
           updateZoom();
         } else if (action === 'fullscreen') {
           const fs = viewer.classList.toggle('is-fullscreen');
-          const icon = btn.querySelector('i');
-          if (icon) icon.className = fs ? 'fa-solid fa-compress' : 'fa-solid fa-expand';
+          btn.innerHTML = fs ? PDF_ICONS.compress : PDF_ICONS.expand;
           if (fs && !loaded) loadPdf();
         }
       });

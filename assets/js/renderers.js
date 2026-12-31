@@ -157,10 +157,14 @@
             ${t.skills.groups
               .map((group, idx) => {
                 const side = idx % 2 === 0 ? 'right' : 'left';
+                const num = String(idx + 1).padStart(2, '0');
                 return `
                   <div class="tree-branch" data-side="${side}">
                     <div class="tree-node-wrap">
-                      <span class="tree-node" aria-hidden="true"><i class="${group.icon}"></i></span>
+                      <span class="tree-node" aria-hidden="true">
+                        <i class="${group.icon}"></i>
+                        <span class="tree-num">${num}</span>
+                      </span>
                     </div>
                     <article class="tree-card">
                       <div class="tree-card-head">

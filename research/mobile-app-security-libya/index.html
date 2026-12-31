@@ -13,7 +13,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
     <link
@@ -60,21 +60,20 @@
         try {
           var t = localStorage.getItem('theme');
           if (t !== 'dark' && t !== 'light') {
-            t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+            t = 'light';
           }
           document.documentElement.setAttribute('data-theme', t);
           var l = localStorage.getItem('lang');
-          if (l === 'ar' || l === 'en') {
-            document.documentElement.lang = l;
-            document.documentElement.dir = l === 'ar' ? 'rtl' : 'ltr';
-          }
+          if (l !== 'ar' && l !== 'en') l = 'ar';
+          document.documentElement.lang = l;
+          document.documentElement.dir = l === 'ar' ? 'rtl' : 'ltr';
         } catch (e) {}
         window.PORTFOLIO_ROOT = '../../';
       })();
     </script>
 
-    <link rel="stylesheet" href="/assets/css/style.css?v=20261226-2" />
-    <link rel="stylesheet" href="/assets/css/pages.css?v=20261226-2" />
+    <link rel="stylesheet" href="/assets/css/style.css?v=20270101-3" />
+    <link rel="stylesheet" href="/assets/css/pages.css?v=20270101-3" />
   </head>
   <body data-page="research" data-slug="mobile-app-security-libya">
     <header id="siteHeader"></header>
@@ -89,8 +88,8 @@
     </main>
     <footer id="siteFooter"></footer>
 
-    <script src="/assets/js/data.js?v=20261226-2" defer></script>
-    <script src="/assets/js/core.js?v=20261226-2" defer></script>
-    <script src="/assets/js/renderers.js?v=20261226-2" defer></script>
+    <script src="/assets/js/data.js?v=20270101-3" defer></script>
+    <script src="/assets/js/core.js?v=20270101-3" defer></script>
+    <script src="/assets/js/renderers.js?v=20270101-3" defer></script>
   </body>
 </html>

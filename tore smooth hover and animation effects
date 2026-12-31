@@ -1,0 +1,15 @@
+ assets/css/style.css                               | 22 [32m++++++++++++++[m[31m--------[m
+ books/the-road-to-the-beginning-flutter/index.html | 10 [32m+++++[m[31m-----[m
+ graduation/libyan-smart-meter/index.html           | 10 [32m+++++[m[31m-----[m
+ index.html                                         | 10 [32m+++++[m[31m-----[m
+ projects/caloriator/index.html                     | 10 [32m+++++[m[31m-----[m
+ projects/geo-locator/index.html                    | 10 [32m+++++[m[31m-----[m
+ projects/library-system/index.html                 | 10 [32m+++++[m[31m-----[m
+ projects/libyan-smart-meter/index.html             | 10 [32m+++++[m[31m-----[m
+ projects/robo-rampage/index.html                   | 10 [32m+++++[m[31m-----[m
+ projects/taskly/index.html                         | 10 [32m+++++[m[31m-----[m
+ research/flutter-laravel-retail/index.html         | 10 [32m+++++[m[31m-----[m
+ .../generative-ai-software-engineer/index.html     | 10 [32m+++++[m[31m-----[m
+ research/libyan-smart-meter/index.html             | 10 [32m+++++[m[31m-----[m
+ research/mobile-app-security-libya/index.html      | 10 [32m+++++[m[31m-----[m
+ 14 files changed, 79 insertions(+), 73 deletions(-)

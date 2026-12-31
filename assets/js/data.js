@@ -58,12 +58,15 @@ window.PORTFOLIO_DATA = {
       },
       a11y: {
         toggleMenu: 'Toggle navigation menu',
+        closeMenu: 'Close navigation menu',
         toggleTheme: 'Toggle dark / light theme',
         switchLang: 'Switch language',
         backToTop: 'Back to top',
         closeModal: 'Close dialog',
         closeLightbox: 'Close image preview',
         enlargeImage: 'View image larger',
+        lightMode: 'Light',
+        darkMode: 'Dark',
       },
       social: {
         email: 'Email',
@@ -73,7 +76,7 @@ window.PORTFOLIO_DATA = {
       },
       hero: {
         description:
-          'Software Engineer focused on developing modern mobile applications, backend systems, and practical software solutions using Flutter, Laravel, and modern engineering practices.',
+          'I graduated in Software Engineering (B.Sc., University of Sabratha, Spring 2026) and build mobile applications with Flutter and Dart alongside backend systems using Laravel, PHP, REST APIs, and MySQL. My portfolio collects the academic and personal software projects I have built from requirements to testing. I also write independent research manuscripts and work on a beginner guide to Dart and Flutter.',
         projectsBtn: 'Explore Projects',
         cvBtn: 'Download CV',
         scrollDown: 'Scroll Down',
@@ -82,9 +85,9 @@ window.PORTFOLIO_DATA = {
       about: {
         eyebrow: 'Profile',
         title: 'About Me',
-        lead: 'A software engineer focused on building practical systems across mobile, backend, desktop, and technical research.',
-        p1: 'I am Nojaid Abdullah Issa Aummara, a Software Engineering graduate from the Faculty of Information Technology, University of Sabratha (Spring 2026). My work centers on designing and building reliable mobile applications with Flutter and Dart, backend systems and RESTful APIs with Laravel, PHP, and MySQL using structured software architectures.',
-        p2: 'Alongside software development, I document academic engineering projects, write independent research manuscripts grounded in software engineering standards, and work on technical writing to help beginners learn Dart and Flutter through a clear, practical path.',
+        lead: 'I build working software for mobile, backend, and desktop — and document the engineering behind it.',
+        p1: 'I am Nojaid Abdullah Issa Aummara, a Software Engineering graduate from the Faculty of Information Technology, University of Sabratha (Spring 2026). Most of my work connects Flutter and Dart apps to Laravel, PHP, and MySQL APIs.',
+        p2: 'Outside development, I document academic engineering projects, write independent manuscripts around software engineering standards, and draft an Arabic guide to help beginners learn Dart and Flutter step by step.',
         interestsTitle: 'Core Areas of Interest',
         interests: [
           'Software Engineering',
@@ -137,7 +140,7 @@ window.PORTFOLIO_DATA = {
         eyebrow: 'Capabilities',
         title: 'Technical Skills',
         subtitle:
-          'A structured view of core engineering areas — grouped without artificial percentages or proficiency bars.',
+          'Technologies and engineering disciplines I use across coursework, prototypes, and thesis work — without artificial percentages or skill bars.',
         groups: [
           {
             icon: 'fa-solid fa-mobile-screen-button',
@@ -192,7 +195,7 @@ window.PORTFOLIO_DATA = {
         eyebrow: 'Engineering Work',
         title: 'Selected Projects',
         subtitle:
-          'Six documented software projects across mobile, full-stack, desktop, and game development. Select any card to read the full technical page.',
+          'Six documented projects covering mobile, full-stack, desktop, and game development. Open any project for implementation notes, architecture, and screenshots.',
         filters: {
           all: 'All (6)',
           fullstack: 'Full-Stack',
@@ -263,11 +266,11 @@ window.PORTFOLIO_DATA = {
         eyebrow: 'Technical Writing',
         title: 'Books & Writing',
         subtitle:
-          'A dedicated space for structured technical writing and educational manuscripts — currently in progress.',
+          'Long-form technical writing in Arabic, shared openly while still in progress.',
         statusBadge: 'In Progress — 2027 Manuscript',
         titleMain: 'The Beginning to the Road — Flutter',
         subtitleMain: 'A Practical Guide for Beginners (From Dart Fundamentals to Building Smartphone Applications)',
-        desc: 'An independent Arabic educational manuscript aimed at beginners and software engineering students seeking a clear, ordered path from Dart fundamentals to building structured Flutter apps. Currently consists of 6 preliminary pages only — no chapters have been claimed as completed yet.',
+        desc: 'An independent Arabic manuscript giving beginners and software engineering students a clear path from Dart basics to structured Flutter apps. Only the 6 preliminary pages exist right now — no chapters are presented as completed yet.',
         meta: [
           { label: 'Status', value: 'In Progress (2027)' },
           { label: 'Current Document', value: '6 preliminary pages' },
@@ -280,9 +283,9 @@ window.PORTFOLIO_DATA = {
         eyebrow: 'Get in Touch',
         title: 'Contact',
         subtitle:
-          'Reach out for software engineering opportunities, technical collaboration, or questions about my projects and manuscripts.',
+          'Get in touch for software engineering roles, collaboration, or questions about any project or manuscript here.',
         cardTitle: 'Direct Contact Channels',
-        cardDesc: 'You can send a message using the form or contact me directly through any of the following channels.',
+        cardDesc: 'Send a note through the form, or reach me directly on email, Telegram, GitHub, or LinkedIn.',
         form: {
           nameLabel: 'Full Name',
           namePh: 'e.g. Ahmed Ali',
@@ -313,42 +316,42 @@ window.PORTFOLIO_DATA = {
         eyebrow: 'Collaboration',
         title: 'Areas of Collaboration',
         subtitle:
-          'Open to collaborating on technical work, software projects, and academic content with clear scope and agreed requirements.',
+          'Available for scoped technical work, software projects, and academic documentation with agreed requirements.',
         items: [
           {
             icon: 'fa-solid fa-book-bookmark',
             title: 'Research & Academic Support',
-            desc: 'Research organization, content review, academic formatting, reference management, and presentation preparation.',
+            desc: 'Organizing research structure, reviewing drafts, formatting papers, managing references, and preparing slides.',
           },
           {
             icon: 'fa-solid fa-display',
             title: 'Presentation Design',
-            desc: 'Designing structured and visually professional academic and technical presentations.',
+            desc: 'Building clear, readable slides for academic and technical talks.',
           },
           {
             icon: 'fa-solid fa-laptop-code',
             title: 'Software Development',
-            desc: 'Developing mobile applications, backend systems, and practical software projects using appropriate technologies.',
+            desc: 'Building Flutter apps, Laravel backends, and scoped software projects with the right stack.',
           },
           {
             icon: 'fa-solid fa-screwdriver-wrench',
             title: 'Project Improvements',
-            desc: 'Bug fixes, feature additions, interface enhancements, and code review.',
+            desc: 'Fixing bugs, adding features, refining UI/UX, and reviewing existing codebases.',
           },
           {
             icon: 'fa-solid fa-compass-drafting',
             title: 'Technical Guidance',
-            desc: 'Guidance on technology choices, requirements analysis, software architecture, and debugging.',
+            desc: 'Helping with stack choices, requirements analysis, architecture decisions, and debugging.',
           },
         ],
       },
       footer: {
         description:
-          'Software Engineer focused on mobile applications, backend systems, academic engineering projects, and independent research.',
+          'Software Engineer building mobile and backend apps, academic engineering projects, and independent manuscripts.',
         navTitle: 'Navigation',
         knowledgeTitle: 'Knowledge',
         contactTitle: 'Contact',
-        developedLine: 'Developed by Nojaid Abdullah Issa Aummara.',
+        developedLine: 'Developed by Eng. Nojaid Abdullah Issa Aummara.',
         rightsLine: 'All Rights Reserved.',
       },
       detail: {
@@ -402,9 +405,10 @@ window.PORTFOLIO_DATA = {
         pageCount: 'Page Count',
         fileSize: 'File Size',
         researchStatus: 'Status',
-        pdfLoadBtn: 'Load PDF Viewer',
-        pdfLoading: 'Loading PDF document...',
-        pdfLazyHint: 'To keep page loading fast, this PDF is loaded on demand when you click below.',
+        pdfLoadBtn: 'Preview PDF',
+        pdfRetryBtn: 'Retry',
+        pdfLoading: 'Loading document...',
+        pdfLazyHint: 'The PDF loads inside this page when you click Preview, keeping initial page load fast.',
         pdfZoomOut: 'Zoom out',
         pdfZoomIn: 'Zoom in',
         pdfZoomReset: 'Reset zoom',
@@ -412,9 +416,9 @@ window.PORTFOLIO_DATA = {
         pdfExitFullscreen: 'Exit fullscreen',
         pdfOpenTab: 'Open in New Tab',
         pdfDownload: 'Download PDF',
-        pdfMobileHint: 'On some mobile browsers, embedded PDFs display only the first page. Use "Open in New Tab" or "Download PDF" for full reading.',
-        pdfUnavailableTitle: 'PDF Unavailable',
-        pdfUnavailableDesc: 'The requested PDF file could not be verified at this path. Please try again later or contact the author.',
+        pdfMobileHint: 'Some mobile browsers only render the first page inline. Open in a new tab or download the PDF to read all pages.',
+        pdfUnavailableTitle: 'Could not load PDF',
+        pdfUnavailableDesc: 'The document could not be loaded here right now. Try again, open it in a new tab, or download the file directly.',
         components: 'Software & Hardware Components',
         readFullReport: 'Read Full Report',
         downloadFullReport: 'Download Full Report',
@@ -448,12 +452,15 @@ window.PORTFOLIO_DATA = {
       },
       a11y: {
         toggleMenu: 'فتح أو إغلاق قائمة التنقل',
+        closeMenu: 'إغلاق قائمة التنقل',
         toggleTheme: 'تبديل الوضع الفاتح / الداكن',
         switchLang: 'تغيير اللغة',
         backToTop: 'العودة إلى الأعلى',
         closeModal: 'إغلاق النافذة',
         closeLightbox: 'إغلاق معاينة الصورة',
         enlargeImage: 'تكبير الصورة',
+        lightMode: 'فاتح',
+        darkMode: 'داكن',
       },
       social: {
         email: 'البريد الإلكتروني',
@@ -463,7 +470,7 @@ window.PORTFOLIO_DATA = {
       },
       hero: {
         description:
-          'مهندس برمجيات مهتم بتطوير تطبيقات الهواتف الذكية والأنظمة الخلفية والحلول البرمجية الحديثة باستخدام Flutter وLaravel وممارسات هندسة البرمجيات.',
+          'خريج هندسة البرمجيات (بكالوريوس من جامعة صبراتة، ربيع 2026)، أبني تطبيقات الهواتف الذكية باستخدام Flutter وDart، وأطوّر الأنظمة الخلفية وواجهات REST APIs وقواعد البيانات باستخدام Laravel وPHP وMySQL. يجمع هذا الموقع مشاريعي الأكاديمية والشخصية من التحليل والتصميم حتى التنفيذ والاختبار. كما أعدّ أوراقاً بحثية مستقلة وأعمل على كتاب تمهيدي للمبتدئين في Dart وFlutter.',
         projectsBtn: 'استكشاف المشاريع',
         cvBtn: 'تحميل السيرة الذاتية',
         scrollDown: 'مرّر للأسفل',
@@ -472,9 +479,9 @@ window.PORTFOLIO_DATA = {
       about: {
         eyebrow: 'نبذة',
         title: 'نبذة عنّي',
-        lead: 'مهندس برمجيات أركز على بناء أنظمة عملية في الموبايل والخادم وسطح المكتب والبحث التقني.',
-        p1: 'أنا نجيد عبدالله عيسى عمارة، خريج هندسة البرمجيات من كلية تقنية المعلومات، جامعة صبراتة (ربيع 2026). يتركز عملي على تصميم وتطوير تطبيقات الهواتف الذكية باستخدام Flutter وDart، وبناء الأنظمة الخلفية وواجهات RESTful APIs باستخدام Laravel وPHP وMySQL وفق معماريات برمجية منظمة.',
-        p2: 'إلى جانب التطوير البرمجي، أوثّق مشاريعي الأكاديمية وأعدّ أبحاثاً مستقلة مستندة إلى معايير هندسة البرمجيات، وأعمل على الكتابة التقنية لمساعدة المبتدئين على تعلم Dart وFlutter ضمن مسار عملي واضح.',
+        lead: 'أبني برمجيات عملية للهاتف والخادم وسطح المكتب، وأوثّق تفاصيلها الهندسية.',
+        p1: 'أنا نجيد عبدالله عيسى عمارة، خريج هندسة البرمجيات من كلية تقنية المعلومات، جامعة صبراتة (ربيع 2026). يتركز عملي على ربط تطبيقات Flutter وDart بواجهات Laravel وPHP وقواعد بيانات MySQL.',
+        p2: 'إلى جانب التطوير، أوثّق مشاريعي الأكاديمية وأعدّ أوراقاً بحثية مستقلة وفق معايير هندسة البرمجيات، وأكتب دليلاً عربياً مبسطاً يساعد المبتدئين على تعلم Dart وFlutter خطوة بخطوة.',
         interestsTitle: 'مجالات الاهتمام الأساسية',
         interests: [
           'هندسة البرمجيات',
@@ -527,7 +534,7 @@ window.PORTFOLIO_DATA = {
         eyebrow: 'القدرات التقنية',
         title: 'المهارات',
         subtitle:
-          'تنظيم واضح لمجالات العمل الهندسي دون نسب أو أشرطة كفاءة مصطنعة.',
+          'التقنيات والمجالات الهندسية التي استخدمتها فعلياً في المشاريع والنماذج العملية ومشروع التخرج — دون نسب أو أشرطة كفاءة مصطنعة.',
         groups: [
           {
             icon: 'fa-solid fa-mobile-screen-button',
@@ -582,7 +589,7 @@ window.PORTFOLIO_DATA = {
         eyebrow: 'الأعمال الهندسية',
         title: 'المشاريع',
         subtitle:
-          'ستة مشاريع برمجية موثقة تشمل تطبيقات الموبايل والأنظمة الكاملة وسطح المكتب والألعاب. انقر على أي بطاقة لعرض الصفحة التفصيلية.',
+          'ستة مشاريع تغطي الموبايل والأنظمة الكاملة وسطح المكتب والألعاب. افتح أي مشروع لعرض تفاصيل التنفيذ والمعمارية واللقطات.',
         filters: {
           all: 'الكل (6)',
           fullstack: 'أنظمة متكاملة',
@@ -653,11 +660,11 @@ window.PORTFOLIO_DATA = {
         eyebrow: 'الكتابة التقنية',
         title: 'الكتب والكتابة',
         subtitle:
-          'قسم مستقل مخصص للكتابة التقنية المنظمة والمخطوطات التعليمية — قيد الإعداد حالياً.',
+          'كتابة تقنية بالعربية أشاركها بشفافية أثناء العمل عليها.',
         statusBadge: 'قيد الكتابة — مخطوطة 2027م',
         titleMain: 'البداية إلى الطريق — Flutter',
         subtitleMain: 'دليل عملي للمبتدئين (من أساسيات Dart إلى بناء تطبيقات الهواتف الذكية)',
-        desc: 'مخطوطة تعليمية عربية مستقلة موجهة للمبتدئين وطلاب البرمجة وهندسة البرمجيات الذين يبحثون عن مسار واضح يبدأ بأساسيات Dart وصولاً إلى بناء تطبيقات Flutter منظمة. يتألف الملف المتاح حالياً من 6 صفحات تمهيدية فقط، ولم تُكتب الفصول بعد.',
+        desc: 'مخطوطة عربية مستقلة تمنح المبتدئين وطلاب هندسة البرمجيات مساراً واضحاً من أساسيات Dart إلى بناء تطبيقات Flutter منظمة. المتاح حالياً 6 صفحات تمهيدية فقط، ولم تُكتب الفصول بعد.',
         meta: [
           { label: 'الحالة', value: 'قيد الكتابة (2027م)' },
           { label: 'الملف الحالي', value: '6 صفحات تمهيدية' },
@@ -670,9 +677,9 @@ window.PORTFOLIO_DATA = {
         eyebrow: 'للتواصل',
         title: 'تواصل معي',
         subtitle:
-          'يسعدني تواصلك بشأن فرص هندسة البرمجيات أو التعاون التقني أو أي استفسار حول المشاريع والأبحاث.',
+          'راسلني بشأن فرص هندسة البرمجيات أو التعاون التقني أو أي سؤال حول المشاريع والأبحاث.',
         cardTitle: 'قنوات التواصل المباشرة',
-        cardDesc: 'يمكنك إرسال رسالة عبر النموذج أو التواصل مباشرة عبر أي من القنوات أدناه.',
+        cardDesc: 'أرسل رسالة عبر النموذج، أو تواصل مباشرة عبر البريد أو تيليجرام أو جيت هب أو لينكدإن.',
         form: {
           nameLabel: 'الاسم الكامل',
           namePh: 'مثال: أحمد علي',
@@ -703,42 +710,42 @@ window.PORTFOLIO_DATA = {
         eyebrow: 'التعاون',
         title: 'مجالات التعاون',
         subtitle:
-          'أرحب بالتعاون في الأعمال التقنية والبرمجية والمحتوى الأكاديمي، وفق نطاق واضح ومتطلبات متفق عليها.',
+          'متاح للتعاون في أعمال تقنية وبرمجية وأكاديمية ضمن نطاق واضح ومتطلبات متفق عليها.',
         items: [
           {
             icon: 'fa-solid fa-book-bookmark',
             title: 'الدعم البحثي والأكاديمي',
-            desc: 'المساعدة في تنظيم المحتوى البحثي، ومراجعة وتنسيق الأعمال، وتنظيم المصادر والتوثيق، وإعداد العروض الأكاديمية.',
+            desc: 'تنظيم هيكل الأبحاث، ومراجعة المسودات وتنسيقها، وترتيب المراجع، وإعداد العروض الأكاديمية.',
           },
           {
             icon: 'fa-solid fa-display',
             title: 'إعداد العروض التقديمية',
-            desc: 'تصميم وإعداد عروض تقديمية أكاديمية وتقنية ذات تنظيم بصري احترافي.',
+            desc: 'تصميم شرائح واضحة ومرتبة للعروض الأكاديمية والتقنية.',
           },
           {
             icon: 'fa-solid fa-laptop-code',
             title: 'تطوير البرمجيات',
-            desc: 'تطوير تطبيقات الهواتف الذكية والأنظمة الخلفية والمشاريع البرمجية باستخدام التقنيات المناسبة.',
+            desc: 'بناء تطبيقات Flutter وأنظمة Laravel والمشاريع البرمجية بالتقنيات المناسبة.',
           },
           {
             icon: 'fa-solid fa-screwdriver-wrench',
             title: 'تحسين وتعديل المشاريع',
-            desc: 'معالجة الأخطاء البرمجية، وإضافة الميزات، وتحسين الواجهات وتجربة المستخدم، ومراجعة المشاريع الحالية.',
+            desc: 'إصلاح الأخطاء، وإضافة الميزات، وتحسين الواجهات، ومراجعة الكود القائم.',
           },
           {
             icon: 'fa-solid fa-compass-drafting',
             title: 'الإرشاد والاستشارات التقنية',
-            desc: 'المساعدة في فهم التقنيات، واختيار الأدوات، وتحليل المتطلبات، والتصميم المعماري، وحل المشكلات البرمجية.',
+            desc: 'المساعدة في اختيار التقنيات، وتحليل المتطلبات، وقرارات المعمارية، وتتبع الأخطاء.',
           },
         ],
       },
       footer: {
         description:
-          'مهندس برمجيات مهتم بتطبيقات الهواتف الذكية والأنظمة الخلفية والمشاريع الأكاديمية والأبحاث المستقلة.',
+          'مهندس برمجيات أبني تطبيقات الموبايل والأنظمة الخلفية، وأوثّق المشاريع الأكاديمية والأبحاث المستقلة.',
         navTitle: 'التنقل',
         knowledgeTitle: 'المعرفة',
         contactTitle: 'التواصل',
-        developedLine: 'تطوير: نجيد عبدالله عيسى عمارة',
+        developedLine: 'تطوير: م. نجيد عبدالله عيسى عمارة',
         rightsLine: 'جميع الحقوق محفوظة.',
       },
       detail: {
@@ -792,9 +799,10 @@ window.PORTFOLIO_DATA = {
         pageCount: 'عدد الصفحات',
         fileSize: 'حجم الملف',
         researchStatus: 'الحالة',
-        pdfLoadBtn: 'تحميل عارض PDF',
-        pdfLoading: 'جارٍ تحميل ملف PDF...',
-        pdfLazyHint: 'للحفاظ على سرعة تحميل الصفحة، يُحمّل ملف PDF عند الطلب بعد الضغط على الزر أدناه.',
+        pdfLoadBtn: 'معاينة PDF',
+        pdfRetryBtn: 'إعادة المحاولة',
+        pdfLoading: 'جارٍ تحميل المستند...',
+        pdfLazyHint: 'يُحمّل ملف PDF داخل هذه المساحة عند الضغط على معاينة للحفاظ على سرعة فتح الصفحة.',
         pdfZoomOut: 'تصغير',
         pdfZoomIn: 'تكبير',
         pdfZoomReset: 'الحجم الأصلي',
@@ -802,9 +810,9 @@ window.PORTFOLIO_DATA = {
         pdfExitFullscreen: 'إنهاء ملء الشاشة',
         pdfOpenTab: 'فتح في نافذة جديدة',
         pdfDownload: 'تحميل PDF',
-        pdfMobileHint: 'في بعض متصفحات الهاتف قد يعرض عارض PDF الصفحة الأولى فقط. استخدم «فتح في نافذة جديدة» أو «تحميل PDF» للقراءة الكاملة.',
-        pdfUnavailableTitle: 'الملف غير متاح',
-        pdfUnavailableDesc: 'تعذّر التحقق من ملف PDF في هذا المسار. يرجى المحاولة لاحقاً أو التواصل مع المؤلف.',
+        pdfMobileHint: 'قد تعرض بعض متصفحات الهاتف الصفحة الأولى فقط داخل الصفحة. افتح الملف في نافذة جديدة أو حمّله لقراءته كاملاً.',
+        pdfUnavailableTitle: 'تعذّر تحميل الملف',
+        pdfUnavailableDesc: 'تعذّر عرض ملف PDF هنا حالياً. يمكنك المحاولة مرة أخرى أو فتحه في نافذة جديدة أو تحميله مباشرة.',
         components: 'المكونات البرمجية والعتادية',
         readFullReport: 'قراءة التقرير الكامل',
         downloadFullReport: 'تحميل التقرير الكامل',
